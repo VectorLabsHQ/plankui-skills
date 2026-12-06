@@ -1,6 +1,6 @@
 {
   "name": "plankui-skills",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Agent skills that build UI with free PlankUI components: landing pages, dashboards with real states, accessible forms, React Email in PlankUI's look, brand themes and PlankUI's own design rules with a check. Each skill reads the real API from the PlankUI MCP server and ends with a check.",
   "author": { "name": "Vector Labs", "url": "https://plankui.com" },
   "icon": ".claude-plugin/icon.png",

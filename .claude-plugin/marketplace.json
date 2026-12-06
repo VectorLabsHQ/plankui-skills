@@ -8,7 +8,7 @@
       "name": "plankui-skills",
       "source": "./",
       "description": "Build landing pages, dashboards, forms, emails and brand themes with free PlankUI components.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "category": "development"
     }
   ]

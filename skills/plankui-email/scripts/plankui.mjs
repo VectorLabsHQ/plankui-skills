@@ -10,7 +10,9 @@
 //   node plankui.mjs setup                  tokens.css, styles.css and the cn helper
 //   node plankui.mjs theming                themes, styles and accents
 //   node plankui.mjs free                   free component slugs, one per line
-// Set PLANKUI_MCP=/path/to/server.mjs to use a local server instead of `npx -y @plankui/mcp`.
+// Set PLANKUI_MCP=/path/to/server.mjs to use a local server instead of `npx -y @plankui/mcp@<MCP_VERSION>`.
+// Pinned because the Claude plugin directory accepts pinned launchers only; raise it with each @plankui/mcp release (and in .mcp.json).
+const MCP_VERSION = "0.1.11";
 import { spawn } from "node:child_process";
 
 const [cmd = "help", ...rest] = process.argv.slice(2);
@@ -38,7 +40,7 @@ export function callTool(name, args) {
   const local = process.env.PLANKUI_MCP;
   const child = local
     ? spawn(process.execPath, [local], { stdio: ["pipe", "pipe", "inherit"] })
-    : spawn("npx", ["-y", "@plankui/mcp"], { stdio: ["pipe", "pipe", "inherit"], shell: process.platform === "win32" });
+    : spawn("npx", ["-y", `@plankui/mcp@${MCP_VERSION}`], { stdio: ["pipe", "pipe", "inherit"], shell: process.platform === "win32" });
   const send = (msg) => child.stdin.write(JSON.stringify({ jsonrpc: "2.0", ...msg }) + "\n");
   return new Promise((resolve, reject) => {
     let buf = "";

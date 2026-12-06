@@ -114,9 +114,9 @@ The skills were tested in a scratch Next.js 16.4 app (React 19.3, Tailwind 4.3, 
 
 1. Edit `shared/` or a skill, then `node scripts/sync.mjs`.
 2. `node shared/color.mjs` (self-test), and run the changed skill once in a scratch app.
-3. Bump `version` in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`.
+3. Bump `version` in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`. After an `@plankui/mcp` release, also raise the pinned version in `.mcp.json` and `MCP_VERSION` in `shared/plankui.mjs` (the Claude plugin directory accepts pinned launchers only).
 4. `claude plugin validate .` must say "Validation passed". The icon at `.claude-plugin/icon.png` is PlankUI's `public/logo.svg` rendered at 1024 px (`sips -s format png -z 1024 1024`); re-render it if the logo changes.
 5. Push to the GitHub repository the marketplace is added from. Users get it with `claude plugin marketplace update plankui`. Codex and Cursor users copy the folders again.
-6. Optionally submit to the Claude plugin directory and list the skills on Stacks (`stacks/data/source/skills.json`, as a "By us" entry).
+6. The Claude plugin directory (https://claude.ai/directory/manage, Submit new → Plugin bundle, tracking `main`) re-scans each push; publish the new version from the portal. Listed on Stacks at https://stacksoftools.com/tools/plankui-skills/ (`stacks/data/source/added.json`).
 
 Contact and publisher: Vector Labs, https://plankui.com.
