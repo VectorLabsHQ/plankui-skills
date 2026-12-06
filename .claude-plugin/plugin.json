@@ -5,7 +5,7 @@
   "author": { "name": "Vector Labs", "url": "https://plankui.com" },
   "icon": ".claude-plugin/icon.png",
   "homepage": "https://plankui.com/docs/mcp",
-  "repository": "https://github.com/VectorLabsHQ/plankui",
+  "repository": "https://github.com/VectorLabsHQ/plankui-skills",
   "license": "MIT",
   "keywords": ["plankui", "react", "tailwindcss", "ui", "landing-page", "dashboard", "forms", "react-email", "theme", "accessibility"]
 }

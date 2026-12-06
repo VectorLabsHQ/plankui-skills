@@ -11,7 +11,7 @@ Agent skills that build UI with [PlankUI](https://plankui.com): free, open-sourc
 | `plankui-theme` | A brand palette, fonts and radius applied to PlankUI's tokens as a `data-theme`, with a WCAG contrast report |
 | `plankui-design` | PlankUI's own design rules (D1–D28: theme colours, radii, fonts and shadows, one primary action, type and layout, dropdowns with inset chevrons and the app's own menus, motion, honest copy) for designing or reviewing any PlankUI screen |
 
-Working name: "plankui-skills". Not published yet.
+Source: https://github.com/VectorLabsHQ/plankui-skills.
 
 ## How it works
 
