@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "plankui",
+  "owner": { "name": "Vector Labs", "url": "https://plankui.com" },
+  "metadata": { "description": "PlankUI skills and tools for coding agents." },
+  "plugins": [
+    {
+      "name": "plankui-skills",
+      "source": "./",
+      "description": "Build landing pages, dashboards, forms, emails and brand themes with free PlankUI components.",
+      "version": "0.2.0",
+      "category": "development"
+    }
+  ]
+}

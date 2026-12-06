@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "plankui": { "command": "npx", "args": ["-y", "@plankui/mcp"] }
+  }
+}
