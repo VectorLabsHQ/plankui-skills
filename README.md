@@ -9,7 +9,7 @@ Agent skills that build UI with [PlankUI](https://plankui.com): free, open-sourc
 | `plankui-forms` | Forms with one schema on client and server, `Field`-wired labels, an error summary and focus management |
 | `plankui-email` | Transactional emails with React Email in PlankUI's look, from the app's own tokens resolved to hex |
 | `plankui-theme` | A brand palette, fonts and radius applied to PlankUI's tokens as a `data-theme`, with a WCAG contrast report |
-| `plankui-design` | PlankUI's own design rules (D1–D28: theme colours, radii, fonts and shadows, one primary action, type and layout, dropdowns with inset chevrons and the app's own menus, motion, honest copy) for designing or reviewing any PlankUI screen |
+| `plankui-design` | PlankUI's own design rules (D1–D38: theme colours, radii, fonts and shadows, spacing, corners and depth, one primary action, type and layout, dropdowns with inset chevrons and the app's own menus, motion, honest copy) for designing or reviewing any PlankUI screen |
 
 Source: https://github.com/VectorLabsHQ/plankui-skills.
 
@@ -19,7 +19,7 @@ Every skill follows the same three rules:
 
 1. **Read the real API.** Before writing a component the agent reads its props and usage from the project's own `components/ui` file, the PlankUI MCP server (`@plankui/mcp`), or `scripts/plankui.mjs`, a small client that starts that server with `npx -y @plankui/mcp` and prints one answer (`list`, `search`, `usage`, `get`, `templates`, `template`, `setup`, `theming`, `free`). Skills never write props from memory.
 2. **Free parts only.** The MCP registry holds only free components. Where a PlankUI Pro part would fit (`pricing-section`, `data-table`, `sidebar`, `date-picker`, …) the skill builds the section from free parts and leaves a `PlankUI Pro:` comment. `references/basics.md` lists the Pro parts.
-3. **Check before done.** `scripts/check.mjs` fails on Pro or unknown `@/components/ui/*` imports, raw colour classes and hex styles, images without alt text, `onClick` on non-interactive elements, icon-only buttons without a label, unlabelled form controls and more than one `h1`, then PlankUI's design rules D1–D28 (`check.mjs --rules` lists them; `plankui-design/references/rules.md` explains each; `--no-design` skips them; a line can keep a rule break with `// plankui-allow D<n>: <reason>`), then runs `tsc --noEmit`. Copied parts in `components/ui/` skip the design rules. `check.mjs --email` checks exported email HTML: no CSS variables or `oklch()`, `lang`, alt text and Gmail's 102 KB limit. Each skill then runs the project's build.
+3. **Check before done.** `scripts/check.mjs` fails on Pro or unknown `@/components/ui/*` imports, raw colour classes and hex styles, images without alt text, `onClick` on non-interactive elements, icon-only buttons without a label, unlabelled form controls and more than one `h1`, then PlankUI's design rules D1–D30 (`check.mjs --rules` lists them; `plankui-design/references/rules.md` explains each; `--no-design` skips them; a line can keep a rule break with `// plankui-allow D<n>: <reason>`), then runs `tsc --noEmit`. Copied parts in `components/ui/` skip the design rules. `check.mjs --email` checks exported email HTML: no CSS variables or `oklch()`, `lang`, alt text and Gmail's 102 KB limit. Each skill then runs the project's build.
 
 Helper scripts (Node 18+, no dependencies):
 

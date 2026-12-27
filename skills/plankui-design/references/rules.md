@@ -44,6 +44,28 @@ The theme is the user's choice. Everything on the page must follow `data-theme`,
 | D17 | WARN | No `z-[…]` values. | PlankUI overlays (dialog, popover, toast) set their own stacking; big z-index values break them. |
 | — | *by eye* | Content width `max-w-6xl` for pages, about 65 characters for reading text. | |
 
+## Space, corners and depth
+
+These decide whether a screen looks built or assembled. The script checks the first two; hold the rest against the rendered screen, in light and dark.
+
+| Id | Level | Rule | Why |
+|---|---|---|---|
+| D29 | WARN | Spacing in steps of 4 px: `p-1`, `gap-2`, `p-3`. No half steps (`p-1.5`, `gap-0.5`). | One small unit lines up edges between parts that never met. |
+| D30 | WARN | From 16 px up, spacing in steps of 8 px: `p-4`, `p-6`, `gap-8`, `py-12`. Not `p-5`, `gap-7` or `py-9`. | Fewer, clearer steps: a gap reads as "same group" or "new group", never as in between. |
+| D31 | *by eye* | Corners share a centre: inner radius = outer radius − the padding between them, and never larger than the outer one. A panel at 18 px with `p-2` holds `rounded-input` (10 px). Once the padding is larger than the outer radius, the inner corner is free. | Equal radii at different depths leave a fat corner. |
+| D32 | *by eye* | Three layers at most: page, surface, raised item. A fourth becomes a divider or plain spacing. | Every extra box adds an edge to read and padding to lose. |
+| D33 | *by eye* | Raised things look raised. In light, a lighter surface with the theme's shadow; in dark, a lighter surface than the one below it. A selected tab or thumb is never darker than its track in dark. | Shadows barely show on dark grounds, so lightness carries the height. |
+| D34 | *by eye* | Colour at about 60 : 30 : 10: ground (`bg-paper`), second surface with text and lines, then accent. Charts and pictures may go past it. | Accent works because it is rare. |
+
+## Reading and using (*by eye*)
+
+| Id | Rule | Why |
+|---|---|---|
+| D35 | Controls in one row share one size, and a pill is half its height in radius. Work screens are dense (`size="sm"`, `gap-2` to `gap-4`); reading and marketing screens are open (`gap-6` and up). | Density follows the job, not the page's empty space. |
+| D36 | Colour says something once. Green, amber and red are for state, always with a word or an icon beside them; accent is for things you can press. | People who can't tell the colours apart still need the state, and coloured text that isn't a link gets clicked. |
+| D37 | Show the next step, fold the rest. Long forms go in steps with a visible count; rare options sit behind "Advanced", a menu or a `Collapsible`. | Fewer choices at once are answered faster. |
+| D38 | Every action answers within a moment: pressed, working, done or failed. Work longer than a second shows progress; something that can't be undone asks first or offers Undo. | Silence gets a second click. |
+
 ## Dropdowns
 
 A dropdown is the control people notice when it's off: an arrow jammed against the border, or a menu that opens in the operating system's grey instead of the app's look.

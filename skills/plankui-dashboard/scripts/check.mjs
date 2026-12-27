@@ -5,7 +5,7 @@
 //   node check.mjs <files or folders…>            TSX/JSX checks, then `npx tsc --noEmit`
 //   node check.mjs --no-tsc <files…>              skip the type-check
 //   node check.mjs --email <rendered .html files…> checks for rendered emails
-//   node check.mjs --no-design <files…>           skip PlankUI's design rules (D1–D25)
+//   node check.mjs --no-design <files…>           skip PlankUI's design rules (D1–D30)
 //   node check.mjs --rules                        list the design rules
 //
 // Design rules live in references/rules.md of the plankui-design skill. A line can break one on
@@ -55,6 +55,8 @@ const RULES = {
   D26: ["FAIL", "No raw <select>: use Select, NativeSelect or Combobox"],
   D27: ["FAIL", "Dropdown chevrons inset from the edge (right-3+, pr-9+)"],
   D28: ["WARN", "Dropdown menus from PlankUI parts, in their own surface"],
+  D29: ["WARN", "Spacing in 4 px steps, no half steps (p-1.5)"],
+  D30: ["WARN", "Spacing from 16 px up in 8 px steps (not p-5, gap-7)"],
 };
 if (argv.includes("--rules")) {
   for (const [id, [level, text]] of Object.entries(RULES)) console.log(`${id.padEnd(4)} ${level}  ${text}`);
@@ -146,7 +148,7 @@ function checkTsx(file, free) {
 }
 
 
-// ── Design rules (D1–D25) ──
+// ── Design rules (D1–D30) ──
 // Report a rule unless the line or the one above carries `plankui-allow <id>`.
 function rule(id, file, src, index, msg, level = RULES[id][0]) {
   const line = lineOf(src, index);
@@ -195,6 +197,13 @@ function checkDesign(file, src) {
   scan(/\bw-screen\b|\b100vw\b/g, "D13", (m) => `"${m[0]}" causes horizontal scroll. Use w-full.`);
   scan(/\bh-screen\b|\bmin-h-screen\b/g, "D14", (m) => `"${m[0]}" cuts off under mobile browser bars. Use min-h-dvh.`);
   scan(/\b(?:-?(?:p|px|py|pt|pb|pl|pr|ps|pe|m|mx|my|mt|mb|ml|mr|ms|me|gap|gap-x|gap-y|space-x|space-y))-\[\d+(?:\.\d+)?px\]/g, "D15", (m) => `"${m[0]}" skips the spacing scale.`);
+
+  for (const m of code.matchAll(/(?<![\w-])(?:p|px|py|pt|pb|pl|pr|ps|pe|m|mx|my|mt|mb|ml|mr|ms|me|gap|gap-x|gap-y|space-x|space-y)-(\d+(?:\.5)?)(?![\w.-])/g)) {
+    const n = +m[1];
+    // pr-9 is D27's room for a chevron.
+    if (n % 1) rule("D29", file, src, m.index, `"${m[0]}" is off the 4 px grid. Use ${m[0].replace(/[\d.]+$/, Math.floor(n) || 1)} or ${m[0].replace(/[\d.]+$/, Math.ceil(n))}.`);
+    else if (n >= 5 && n % 2 && m[0] !== "pr-9") rule("D30", file, src, m.index, `"${m[0]}" is between two steps. Use ${m[0].replace(/\d+$/, n - 1)} or ${m[0].replace(/\d+$/, n + 1)}.`);
+  }
 
   let depth = 0;
   for (const m of code.matchAll(/<Card(?=[\s>])[^>]*?(\/?)>|<\/Card>/g)) {
