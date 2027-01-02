@@ -18,7 +18,7 @@ Read `references/basics.md` (real API, free/Pro line, setup) and `references/rul
 4. **Stay inside the theme.** Colours, radii, fonts and shadows come from tokens, so `data-theme`, `data-style`, `data-accent` and dark mode keep working. If the design needs something the theme can't give, change the theme (`plankui-theme` skill), not the page.
 5. **Dropdowns match the app.** Use `Select`, `NativeSelect` or `Combobox`, never a raw `<select>`; keep the chevron 12–14 px in from the edge with room in the padding, and leave the menu's surface as the part draws it (rules D26–D28).
 6. **Space, corners, depth.** 4 px steps, 8 px steps from 16 up, inner corners that share the outer one's centre, three layers at most, raised surfaces lighter in dark, accent on about a tenth of the screen (rules D29–D34).
-7. **Design every state.** Loading, empty, error, one item, many items, long names. A screen that only works with perfect data is not done.
+7. **Design every state.** Loading, empty, error, offline, no access, one item, many items, long names. A screen that only works with perfect data is not done.
 8. **Check, then look.** Run the check, fix every FAIL and answer every WARN (fix it, or say why it's right here). Then look at it at 375 px and 1280 px, light and dark, and tab through it.
 
 ## When reviewing an existing screen

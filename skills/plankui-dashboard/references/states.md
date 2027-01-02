@@ -13,7 +13,9 @@ Read each part's props with `node scripts/plankui.mjs usage <slug>` before using
 | Partial | `alert` `variant="warning"` per failed widget | Other widgets render normally. |
 | Success after an action | `toast.success(title, description)` | Mount `<Toaster />` once in the layout. Destructive actions confirm first with `alert-dialog`, and offer Undo in the toast where possible. |
 | Near a limit | `plan-usage`, `progress` (`Meter`), `agent-limits` | Warn in words, not only colour. |
-| Offline / stale | `status-indicator`, `timestamp` | "Updated 5 min ago" with a machine-readable time. |
+| Offline | `offline-notice` | Keep the last saved copy on screen and say from when it is. Say what happens to changes made now, and only promise what the code does. |
+| No access | `empty-state` with a lock `icon` | Who can see this, and a button to ask them. The data never reaches the browser: check on the server. |
+| Stale | `status-indicator`, `timestamp` | "Updated 5 min ago" with a machine-readable time. |
 
 ## Viewing states in development
 
@@ -27,4 +29,4 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
 }
 ```
 
-Then open `?state=empty`, `?state=error`, and throttle the network for loading.
+Then open `?state=empty` and `?state=error`, or put `<StateSwitch>` from `state-switch` above the screen, and throttle the network for loading.
